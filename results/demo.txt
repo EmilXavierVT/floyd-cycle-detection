@@ -1,0 +1,57 @@
+Opgave 1 · E → C
+Rum → næste rum
+A → B
+B → C
+C → D
+D → E
+E → C
+F → ∅
+
+1 · Find et møde
+Iteration  Langsom       Hurtig        Hændelse
+Start      A             A             Start: lighed her er ikke et bevis på en ring
+1          B             C             Langsom flytter ét rum, hurtig to
+2          C             E             Langsom flytter ét rum, hurtig to
+3          D             D             Markørerne mødes
+
+2 · Find ringens indgang
+Iteration  Fra start     Fra mødet     Hændelse
+Start      A             D             Første markør sættes tilbage til start
+1          B             E             Begge flytter ét rum
+2          C             C             Indgangen er fundet
+
+3 · Mål ringens længde
+Iteration  Mødested      Tæller        Hændelse
+Start      D             D             Tælleren starter ved mødestedet
+1          D             E             Tælleren flytter ét rum
+2          D             C             Tælleren flytter ét rum
+3          D             D             Tilbage ved mødestedet
+
+Mødested: D. Indgang: C. Ringlængde: 3. Halelængde: 2.
+HashSet finder ring: ja
+
+Opgave 3 · E → F
+Rum → næste rum
+A → B
+B → C
+C → D
+D → E
+E → F
+F → ∅
+
+1 · Find et møde
+Iteration  Langsom       Hurtig        Hændelse
+Start      A             A             Start: lighed her er ikke et bevis på en ring
+1          B             C             Langsom flytter ét rum, hurtig to
+2          C             E             Langsom flytter ét rum, hurtig to
+3          D             ∅             Langsom flytter ét rum, hurtig to
+
+Ingen ring: den hurtige markør kan ikke tage to skridt mere.
+HashSet finder ring: nej
+
+GRÆNSETILFÆLDE
+Tom rute: Floyd=nej, HashSet=nej, ringlængde=0, halelængde=-1.
+Ét rum med selvcyklus: Floyd=ja, HashSet=ja, ringlængde=1, halelængde=0.
+To forskellige rum med navnet X: Floyd=nej, HashSet=nej, ringlængde=0, halelængde=-1.
+Seks rum uden ring (lige): Floyd=nej, HashSet=nej, ringlængde=0, halelængde=-1.
+Fem rum uden ring (ulige): Floyd=nej, HashSet=nej, ringlængde=0, halelængde=-1.
